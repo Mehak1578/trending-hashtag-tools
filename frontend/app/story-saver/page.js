@@ -20,11 +20,9 @@ export default function StorySaverPage() {
         throw new Error('Please enter a URL');
       }
 
-      const response = await fetch('http://localhost:5000/api/story', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ url }),
-      });
+      const params = new URLSearchParams({ url });
+
+      const response = await fetch(`/api/story?${params.toString()}`);
 
       const data = await response.json();
       if (!response.ok) {

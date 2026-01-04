@@ -16,11 +16,9 @@ export default function BannedHashtagsPage() {
     setResults(null);
 
     try {
-      const response = await fetch('http://localhost:5000/api/banned', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ hashtags }),
-      });
+      const params = new URLSearchParams({ hashtags });
+
+      const response = await fetch(`/api/banned?${params.toString()}`);
 
       const data = await response.json();
       if (!response.ok) {
